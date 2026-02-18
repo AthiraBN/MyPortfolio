@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --textcolor: #8b5cf6
 }
 
 @theme inline {
@@ -10,6 +11,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-main: var(--textcolor);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,6 +19,18 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+}
+
+.bg-violet {
+  background: #8b5cf6;
+}
+
+.text-sub {
+  color: #777
+}
+
+.text-main {
+  color: var(--textcolor);
 }
 
 body {

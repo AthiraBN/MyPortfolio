@@ -4,28 +4,20 @@ import Blog from "@/models/Blog";
 
 export async function PUT(
     req: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
-    try {
-        await connectDB();
+    await connectDB();
 
-        const body = await req.json();
+    const { id } = await params; // ✅ await params
 
-        const updatedBlog = await Blog.findByIdAndUpdate(
-            params.id,
-            {
-                title: body.title,
-                content: body.content,
-                excerpt: body.excerpt,
-            },
-            { new: true }
-        );
+    const body = await req.json();
+    const { title, content } = body;
 
-        return NextResponse.json(updatedBlog);
-    } catch (error) {
-        return NextResponse.json(
-            { message: "Update failed" },
-            { status: 500 }
-        );
-    }
+    const updatedBlog = await Blog.findByIdAndUpdate(
+        id,
+        { title, content },
+        { new: true }
+    );
+
+    return NextResponse.json(updatedBlog);
 }

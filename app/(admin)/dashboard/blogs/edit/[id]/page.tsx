@@ -1,5 +1,4 @@
 import EditBlogForm from "./EditBlogForm";
-import { connectDB } from "@/lib/mongodb";
 import Blog from "@/models/Blog";
 
 export default async function EditPage({
